@@ -14,10 +14,7 @@ import type {
   OpenClawIdSignedIn,
   OpenClawIdStatusResult,
 } from "../../lib/openclaw-id/types.ts";
-import {
-  openClawIdErrorToast,
-  type OpenClawIdErrorContext,
-} from "../../lib/openclaw-id/ui-error.ts";
+import { openClawIdUiError, type OpenClawIdErrorContext } from "../../lib/openclaw-id/ui-error.ts";
 import { registerEnglishCatalog, t } from "../../lib/reactive/i18n.ts";
 import { showToast } from "../../lib/toast.ts";
 import { renderSidebarMenuAction } from "../app-sidebar-dropdown.tsx";
@@ -424,7 +421,7 @@ function openDialog(open: () => Promise<unknown>, context: OpenClawIdErrorContex
   open().catch((error: unknown) =>
     showToast({
       severity: "error",
-      message: openClawIdErrorToast(error, context),
+      message: openClawIdUiError(error, context).message,
       durationMs: 12_000,
     }),
   );
@@ -545,7 +542,7 @@ export function selectOpenClawIdMenuValue(
       (error: unknown) =>
         showToast({
           severity: "error",
-          message: openClawIdErrorToast(error, "signIn"),
+          message: openClawIdUiError(error, "signIn").message,
           durationMs: 12_000,
         }),
     );

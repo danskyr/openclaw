@@ -4,7 +4,7 @@ import type { ApplicationGateway } from "../../app/gateway.ts";
 import { registerOpenClawIdEnglish } from "../../i18n/locales/en-openclaw-id.ts";
 import { registerEnglishCatalog, t } from "../reactive/i18n.ts";
 import { showToast } from "../toast.ts";
-import { openClawIdErrorToast } from "./ui-error.ts";
+import { openClawIdUiError } from "./ui-error.ts";
 
 /** Installs notification delivery without mounting approval dialogs or retaining any owner keys. */
 export function bindOwnerApprovalNotifications(gateway: ApplicationGateway) {
@@ -12,7 +12,7 @@ export function bindOwnerApprovalNotifications(gateway: ApplicationGateway) {
   let disposed = false;
   let stop = () => {};
   const failed = (error: unknown) =>
-    showToast({ severity: "error", message: openClawIdErrorToast(error, "open") });
+    showToast({ severity: "error", message: openClawIdUiError(error, "open").message });
   // Toasts outlive this binding; once the feature is off they open nothing.
   const openDevices = (client: GatewayBrowserClient) => {
     if (disposed) {
