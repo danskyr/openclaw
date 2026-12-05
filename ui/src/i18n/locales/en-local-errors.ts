@@ -29,8 +29,9 @@ const enLocalErrors = {
     enableFirst: "Enable notifications before changing notification preferences.",
     vapidMismatch:
       "This browser push subscription belongs to another Gateway. Open OpenClaw on this Gateway’s own address, or configure every mutually trusted Gateway behind this PWA with the same VAPID keypair.",
-    permission: "Notification permission wasn’t granted ({permission}).",
-    permissionDenied: "Notifications are blocked. Allow notifications in this site’s browser permissions.",
+    permission: "Notification permission not granted ({permission}).",
+    permissionDenied:
+      "Notifications are blocked. Allow notifications in this site’s browser permissions.",
   },
   nativeDeviceEditError: "Native settings returned an invalid edit result",
 } satisfies TranslationMap;
