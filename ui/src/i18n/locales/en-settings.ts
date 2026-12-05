@@ -1975,7 +1975,8 @@ const enSettings = {
       testAllBrowsersHint: "Tests include browsers registered by other people on this Gateway.",
       sendingTest: "Sending test…",
       updateFailed: "Couldn’t complete the notification request. Try again.",
-      retryAgentSelection: "Couldn’t confirm the selection. Reopen to review and retry.",
+      retryAgentSelection:
+        "Couldn’t confirm your last save. Open the agent picker again to review your selection and retry.",
       reviewAgentSelection: "Couldn’t confirm your last save. Review your selection and try again.",
       testError: "Not sent",
       testOutcome: "Test notification",

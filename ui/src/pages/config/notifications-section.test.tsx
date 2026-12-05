@@ -470,6 +470,33 @@ it("chooses agent names, saves stable IDs, and reopens without changing other pr
   ).toBe("Research");
 });
 
+it.each([
+  ["user", "account"],
+  ["device", "device"],
+] as const)("explains how to retry a failed %s agent selection", (scope, setting) => {
+  const save = vi.fn();
+  const view = renderSection({
+    webPush: {
+      ...webPush(),
+      agentSelections: { [scope]: { state: "failed", agentIds: ["research"] } },
+    },
+    notificationAgents: catalog,
+    onWebPushSetUserPreferences: save,
+    onWebPushSetDevicePreferences: save,
+  });
+  const row = expectDefined(
+    view.container.querySelector(`[id="notifications.${setting}.agents"]`),
+    "agent settings row",
+  );
+  expect(row.querySelector('[role="status"]')?.textContent).toBe(
+    "Couldn’t confirm your last save. Open the agent picker again to review your selection and retry.",
+  );
+  expectDefined(row.querySelector("button"), "agent picker trigger").click();
+  flush();
+  expect(view.getByRole("checkbox", { name: "Research research" })).toHaveProperty("checked", true);
+  expect(save).not.toHaveBeenCalled();
+});
+
 it("keeps inheritance, all agents, and a nonempty specific selection distinct", async () => {
   const [current, setCurrent] = createSignal(
     webPush(false, { ...userPreferences, agentIds: ["research"] }),
