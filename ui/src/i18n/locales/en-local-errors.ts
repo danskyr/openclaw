@@ -17,7 +17,8 @@ const enLocalErrors = {
   },
   notificationErrors: {
     gatewayChanged: "Gateway changed before the notification change could be saved.",
-    manageDenied: "Your Gateway access does not allow managing browser notifications.",
+    manageDenied:
+      "You need Gateway write access to manage browser notifications. Ask an admin for access.",
     readDenied: "Your Gateway access does not allow reading notification preferences.",
     vapidKey:
       "Couldn’t retrieve the VAPID public key. Check the Gateway connection and try enabling notifications again.",
