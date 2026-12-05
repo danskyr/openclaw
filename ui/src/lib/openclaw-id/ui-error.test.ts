@@ -9,7 +9,10 @@ function refusal(code: string, message = "internal diagnostic") {
 
 describe("OpenClaw ID display errors", () => {
   it.each([
-    ["issuer_invalid", "Sign-in stopped because OpenClaw ID could not be verified"],
+    [
+      "issuer_invalid",
+      "OpenClaw couldn’t verify the sign-in information from OpenClaw ID. Ask the person who manages this Claw to check its setup.",
+    ],
     ["target_mismatch", "could not be verified"],
     ["invite_not_pending", "no longer waiting for approval"],
     ["expired", "This access approval expired"],
@@ -208,7 +211,9 @@ describe("OpenClaw ID display errors", () => {
       refusal("issuer_invalid", "<img src=x onerror=alert(1)>"),
       "signIn",
     );
-    expect(node.firstElementChild?.textContent).toContain("could not be verified");
+    expect(node.firstElementChild?.textContent).toContain(
+      "couldn’t verify the sign-in information",
+    );
     expect(node.querySelector("details")?.open).toBe(false);
     expect(node.querySelector("summary")?.textContent).toBe("Technical details");
     expect(node.querySelector("img")).toBeNull();
