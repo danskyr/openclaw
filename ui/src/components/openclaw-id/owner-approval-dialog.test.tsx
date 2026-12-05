@@ -174,7 +174,7 @@ describe("local owner matching-number dialog", () => {
     fixture.listeners.forEach((listener) => listener());
     await vi.waitFor(() => expect(document.body.textContent).not.toContain("The numbers match"));
     expect(document.body.textContent).toContain(
-      "The other browser’s request expired or was canceled. Start a new request there.",
+      "This access request expired or was canceled. Start a new request on the device that asked for access.",
     );
     expect(document.querySelector("input")).toBeNull();
     expect(fixture.decide).not.toHaveBeenCalled();
