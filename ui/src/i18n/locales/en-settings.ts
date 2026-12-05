@@ -835,7 +835,12 @@ const enSettings = {
     queryPlaceholder: "What would you like to find?",
     queryDefault: "OpenClaw documentation",
     success: "Search succeeded",
-    failure: "Couldn’t search. Try again.",
+    testFailed: "Search test failed",
+    testNoResult: "No test result received",
+    testProviderFailed:
+      "The provider could not complete the search. Check its setup, then test again.",
+    testRequestFailed:
+      "The Gateway did not return a test result. Check the connection, then run the test again.",
     duration: "{ms} ms",
     cached: "Cached result",
     noResults: "No results match your search.",

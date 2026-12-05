@@ -1,5 +1,5 @@
 import { flush } from "solid-js";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { userEvent } from "vitest/browser";
 import type {
   WebSearchStatusResult,
@@ -13,6 +13,7 @@ import type { JsonSchema } from "../../lib/config-form-utils.ts";
 import { REDACTED_SENTINEL } from "../../lib/config-form-utils.ts";
 import { createInitialConfigState } from "../../lib/config/config-state-model.ts";
 import { createRuntimeConfigCapability } from "../../lib/config/runtime-config-capability.ts";
+import "../../lib/toast-host.tsx";
 import { gatewayHelloForMethods } from "../../test-helpers/gateway-methods.ts";
 import { waitForSolid } from "../../test-helpers/solid-settle.ts";
 import {
@@ -30,6 +31,15 @@ describe("Search settings", () => {
   const providerPath = pathForProvider("searxng");
   const ready = searchStatus("searxng", "SearXNG", { hint: "Self-hosted search" });
   const unsafeContent = '<img src=x onerror="alert(1)">';
+  const transportNotice =
+    "The Gateway did not return a test result. Check the connection, then run the test again.";
+  const providerNotice =
+    "The search provider could not authenticate. Check its credentials and account access.";
+  function mountToaster() {
+    const host = document.body.appendChild(document.createElement("openclaw-toast-host"));
+    onTestFinished(() => host.remove());
+    return host;
+  }
   const searchResult = (overrides: Partial<WebSearchTestResult>): WebSearchTestResult => ({
     provider: "searxng",
     status: "ok",
@@ -199,6 +209,8 @@ describe("Search settings", () => {
     expect(query.value).toBe("Keep my search draft");
     expect(page.calls("webSearch.test")).toHaveLength(0);
     page.runtime.state.lastError = "Could not load search settings";
+    page.runtime.state.configReadFailed = true;
+    page.runtime.state.configFormDirty = true;
     page.runtime.publish();
     flush();
     page.click("Retry");
@@ -206,6 +218,23 @@ describe("Search settings", () => {
     expect(page.runtime.refresh).toHaveBeenCalledOnce();
     expect(page.runtime.refreshSchema).toHaveBeenCalledOnce();
     expect(page.runtime.retry).not.toHaveBeenCalled();
+  });
+
+  it("leaves rejected and unconfirmed drafts to the shared Settings save card", async () => {
+    const page = await mount();
+    page.runtime.state.configFormDirty = true;
+    page.runtime.state.configAutoSaveStatus = "rejected";
+    page.runtime.state.lastError = "Choose a supported value.";
+    page.runtime.publish();
+    flush();
+    expect(page.element.querySelector('[role="alert"]')).toBeNull();
+
+    page.runtime.state.configAutoSaveStatus = "error";
+    page.runtime.state.lastError = "Could not confirm the save.";
+    page.runtime.publish();
+    flush();
+    expect(page.element.querySelector('[role="alert"]')).toBeNull();
+    expect(page.button("Test search").disabled).toBe(true);
   });
 
   it.each([
@@ -486,6 +515,7 @@ describe("Search settings", () => {
   it.each(["success", "provider error", "request error"] as const)(
     "shows %s for the submitted query and clears health on editing",
     async (outcome) => {
+      const toaster = mountToaster();
       const page = await mount();
       const query = page.input("Search query");
       const button = page.button("Test search");
@@ -516,13 +546,19 @@ describe("Search settings", () => {
                     ],
                     citations: [{ title: "Unsafe", url: "javascript:alert(1)" }],
                   }
-                : { status: "error", error: "Previous provider error" },
+                : { status: "error", latencyMs: 37, error: providerNotice },
             ),
           );
         }
       }
       await page.settle();
-      page.expectText(outcome === "success" ? "Search succeeded" : "Couldn’t search. Try again.");
+      page.expectStatus(
+        outcome === "success"
+          ? "Search succeeded"
+          : outcome === "provider error"
+            ? "Search test failed"
+            : "No test result received",
+      );
       expect(query.disabled).toBe(false);
       expect(page.calls("webSearch.test")[0]?.[1]).toMatchObject({ query: "Query A" });
       if (outcome === "success") {
@@ -530,17 +566,24 @@ describe("Search settings", () => {
         page.expectText("SearXNG · 1 ms");
         page.expectNoText("Previous answer", "Docs");
         expect(page.element.querySelector("a[href], img")).toBeNull();
+        expect(toaster.toasts).toHaveLength(0);
       }
       if (outcome === "provider error") {
-        page.expectText("Previous provider error");
+        page.expectText("SearXNG · 37 ms");
+        page.expectNoText(providerNotice);
+        expect(toaster.toasts.map(({ options }) => options)).toEqual([
+          { severity: "error", message: providerNotice },
+        ]);
       }
       if (outcome === "request error") {
-        page.expectText("Previous transport error");
+        page.expectNoText("Previous transport error", transportNotice);
+        expect(toaster.toasts.map(({ options }) => options)).toEqual([
+          { severity: "error", message: transportNotice },
+        ]);
         const retry = pendingResult(searchResult({ content: "Previous retry" }));
         page.setTestResponse(retry.promise);
         button.click();
         await waitForSolid(() => {
-          page.expectNoText("Previous transport error");
           page.expectStatus("Searching…");
           expect(page.input("Search query")).toBe(query);
           expect(query.disabled).toBe(false);
@@ -564,6 +607,7 @@ describe("Search settings", () => {
   it.each(["success", "failure"] as const)(
     "keeps the next draft through a late %s",
     async (outcome) => {
+      const toaster = mountToaster();
       const page = await mount();
       const query = page.edit("Search query", "Query A", false);
       const pending = createDeferred<unknown>();
@@ -589,6 +633,7 @@ describe("Search settings", () => {
       expect(query.value).toBe("Query B");
       page.expectStatus("Not tested");
       page.expectNoText("Previous transport error", "Search succeeded");
+      expect(toaster.toasts).toHaveLength(0);
       page.setTestResponse(Promise.resolve(searchResult({ content: "New answer" })));
       page.click("Test search");
       await page.settle();
