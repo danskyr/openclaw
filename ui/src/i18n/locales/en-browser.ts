@@ -53,8 +53,7 @@ const enBrowser = {
     errors: {
       pasteFailed: "Couldn’t paste. Reconnect to a managed browser and try again.",
       requestFailed: "Couldn’t complete the browser action. Try again.\n{error}",
-      downloadFailed:
-        "Couldn’t download this file. Try again, or open it in your browser to save it.\n{error}",
+      downloadFailed: "Couldn’t confirm the file was saved.\n{error}",
       downloadEmpty: "The browser didn’t return the information needed to save the file.",
       screenshotPathMissing:
         "Couldn’t capture the page. No screenshot path was returned. Try again.",
