@@ -2273,7 +2273,8 @@ const enSettings = {
     rawDraftBlocksApply: en.configView.rawDraftBlocksApply,
     rawDraftBlocksFormEdit: en.configView.rawDraftBlocksFormEdit,
     rawDraftUnverified: en.configView.rawDraftUnverified,
-    invalidConfig: "Your configuration is invalid. Some settings may not work as expected.",
+    invalidConfig:
+      "OpenClaw couldn’t validate the saved Gateway settings. Some settings may not work as expected.",
     dismissWarning: "Dismiss warning",
     viewPendingChangesRaw: "View pending changes",
     hideEnvValues: "Hide environment values",
