@@ -44,8 +44,8 @@ const enMemoryImport = {
     importFailed: "Couldn’t import memory. Try again.",
     backfillFailed: "Couldn’t import session memory. Try again.",
     errorDetailsUnavailable: "No error details available.",
-    backfillNotAdvancing: "The import stopped making progress. Try again.",
-    backfillIncomplete: "Some sessions still need to be imported. Try again.",
+    backfillNotAdvancing: "The import stopped without confirmed progress on the latest batch.",
+    backfillIncomplete: "OpenClaw couldn’t confirm it finished scanning past sessions.",
     title: "Import agent memory",
     subtitle:
       "Review Codex consolidated memory and Claude Code auto-memory before copying it into OpenClaw.",
