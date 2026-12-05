@@ -24,12 +24,12 @@ const enNewSessionRuntime = {
       "The first message was not sent. Review it before retrying these follow-up messages.",
     followUpsAdmissionFailed:
       "Your follow-up messages are held. Retry them after checking browser storage.",
-    createFailed: "Couldn't create the session.",
+    createFailed: "OpenClaw couldn’t confirm the session was created.",
     retrySetup: "Retry setup",
     preferenceSaveUnconfirmed:
-      "Saving your new-session choices could not be confirmed. Check them before starting a session.",
+      "OpenClaw couldn’t confirm it saved your new session choices. Check your choices before starting a session.",
     worktreeNameClearUnconfirmed:
-      "Session accepted, but clearing the saved worktree name could not be confirmed. Check Name before starting another worktree.",
+      "OpenClaw couldn’t confirm it cleared the saved worktree name. Check Name before creating another worktree.",
   },
 } satisfies TranslationMap;
 
