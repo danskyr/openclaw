@@ -26,7 +26,7 @@ const enUpdateActions = {
         preparing: "Preparing OpenClaw update…",
         processing: "Updating OpenClaw…",
         succeeded: "OpenClaw updated",
-        failed: "OpenClaw update failed",
+        failed: "OpenClaw couldn’t finish the update.",
         skipped: "OpenClaw update skipped",
         "rolled-back": "OpenClaw update rolled back",
         details: "View update details",
@@ -118,10 +118,10 @@ const enUpdateActions = {
       finishingTitle: "Finishing update",
       availableBadge: "Available",
       availableSummary: "A newer revision is ready.",
-      blockedTitle: "Update blocked",
+      blockedTitle: "Update needs attention",
       blockedSummary:
         "Couldn’t apply the selected revision to this checkout. Review the update details.",
-      blockedWaiting: "Blocked · waiting for active work · {target}",
+      blockedWaiting: "Scheduled update pending · {target}",
     },
     dialog: {
       reconnecting: "Reconnecting…",
