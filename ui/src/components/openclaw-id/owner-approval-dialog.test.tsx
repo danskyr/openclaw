@@ -132,8 +132,8 @@ describe("local owner matching-number dialog", () => {
       const onDevices = vi.fn();
       const done = showOwnerApprovalDialog({ client: {} as GatewayBrowserClient, onDevices });
       await vi.waitFor(() =>
-        expect(document.querySelector('[role="alert"]')?.textContent).toContain(
-          "In Access, check Alice’s device list",
+        expect(document.querySelector('[role="alert"]')?.textContent).toBe(
+          "Couldn’t confirm access for the requested browser. Check Alice’s devices in Access. If that browser is listed, use Remove device before the member starts a new request.",
         ),
       );
       const link = document.querySelector<HTMLAnchorElement>("a.btn.primary")!;
