@@ -49,7 +49,7 @@ describe("Browser English loading", () => {
         unverified: "Couldn’t verify this tab’s address.",
       });
       expect(manager.t("browser.errors.downloadEmpty")).toBe(
-        "Couldn’t download this file. No file was returned. Try again.",
+        "The browser didn’t return the information needed to save the file.",
       );
       expect(
         manager.t("browser.annotatePrompt.introUntitled", { url: "https://example.com" }),
