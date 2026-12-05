@@ -154,18 +154,26 @@ export function createPluginsPage(options: {
     publish,
   );
   let write: Promise<boolean> | undefined;
+  let credentialFeedback: Parameters<typeof runtime.flushFormChanges>[0];
   const patch = (path: Array<string | number>, value: unknown): boolean => {
     if (!canEditConfig()) {
       return false;
     }
     pluginConfigEditPending = true;
+    const ownDraft =
+      !runtime.state.configFormDirty || runtime.state.configAutoSaveStatus === "unconfirmed";
+    const feedback = credentialFeedback;
     if (value === undefined) {
       runtime.removeFormValue(path);
     } else {
       runtime.patchForm(path, value);
     }
     if (state.detail && state.installedDetailTab === "configuration") {
-      write = runtime.flushFormChanges();
+      // A mixed draft keeps uncertainty with Settings, but known results from
+      // this dispatch still need to be visible inside the reference dialog.
+      write = runtime.flushFormChanges(
+        ownDraft || !feedback ? feedback : (reason) => reason !== "unconfirmed" && feedback(reason),
+      );
     }
     return true;
   };
@@ -190,14 +198,16 @@ export function createPluginsPage(options: {
         gateway,
         canInspect: hasOperatorAdminAccess(context.gateway.snapshot.hello?.auth ?? null),
         getPresentationLifetime: () => credentialPresentation.lifetime,
-        // Awaited writes and discards can settle before the presentation catches up.
-        get saveError() {
-          return runtime.state.lastError;
-        },
-        onDiscard: () => runtime.discardFormValue(field.path),
-        onCommit: async (path, value) => {
+        onDiscard: (reportFailure) => runtime.discardFormValue(field.path, reportFailure),
+        onCommit: async (path, value, reportFailure) => {
           const previous = write;
-          const accepted = field.onPatch(path, value);
+          credentialFeedback = reportFailure;
+          let accepted: ReturnType<typeof field.onPatch>;
+          try {
+            accepted = field.onPatch(path, value);
+          } finally {
+            credentialFeedback = undefined;
+          }
           // Nested drafts may accept an edit without publishing a complete value.
           // Only the flush captured by this edit can acknowledge its persistence.
           return accepted !== false && write && write !== previous ? write : false;
