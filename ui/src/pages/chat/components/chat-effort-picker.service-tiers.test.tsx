@@ -68,8 +68,11 @@ it("keeps Ultrafast selectable while showing and clearing a provider downgrade",
   expect([ultrafast.disabled, ultrafast.getAttribute("aria-checked")]).toEqual([false, "true"]);
   expect(summary().title).toContain("Running at priority. Ultrafast isn’t available right now.");
 
-  show("ultrafast", [{ requestedTier: "ultrafast" }]);
-  expect(summary().title).toContain("Ultrafast isn’t available right now.");
+  const unconfirmed = show("ultrafast", [{ requestedTier: "ultrafast" }]);
+  expect([unconfirmed.disabled, unconfirmed.getAttribute("aria-checked")]).toEqual([false, "true"]);
+  const unconfirmedLabel = "Speed: Ultrafast · A recent request didn’t confirm Ultrafast speed.";
+  expect(summary().title).toBe(unconfirmedLabel);
+  expect(summary().getAttribute("aria-label")).toBe(unconfirmedLabel);
 
   show(true, [observation]).click();
   expect(onFastModeSelect).toHaveBeenCalledWith("ultrafast", "tier-observation");
