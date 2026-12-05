@@ -23,7 +23,7 @@ const enLocalErrors = {
     readDenied: "Your Gateway access does not allow reading notification preferences.",
     vapidKey:
       "Couldn’t retrieve the VAPID public key. Check the Gateway connection and try enabling notifications again.",
-    serviceWorkerTimeout: "Service worker not ready (timed out)",
+    serviceWorkerTimeout: "Notification setup timed out.",
     unavailable:
       "Web Push is unavailable in this browser. On iPhone or iPad, add OpenClaw to the Home Screen and open the installed app.",
     enableFirst: "Enable notifications before changing notification preferences.",
