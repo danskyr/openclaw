@@ -88,7 +88,7 @@ const enModelControls = {
       chatOnly: "No tools",
       chatOnlyHelp: "No file, command, or browser access. Choose another model to use tools.",
       refreshingSettings: "Refreshing session settings…",
-      thinkingPermissionDenied: "You don’t have permission to change the thinking level.",
+      thinkingPermissionDenied: "You need write access to this session to change Effort.",
       refreshingProviderModels: "Refreshing models for {providers}…",
       modelPending: "Model pending",
       modelsUnavailable: "Models unavailable",
