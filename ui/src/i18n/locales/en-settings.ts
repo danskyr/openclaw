@@ -1951,7 +1951,8 @@ const enSettings = {
       title: "Push notifications",
       nativeTitle: "Notifications",
       gatewayAccess: "Notification access",
-      gatewayAccessRequired: "You don’t have access to manage browser notifications.",
+      gatewayAccessRequired:
+        "You need write access to this Gateway to manage browser notifications.",
       gatewayDisconnected: "Reconnect to manage browser notifications.",
       localSubscription: "Browser subscription only",
       unavailableHint: "This browser doesn’t support notifications.",
