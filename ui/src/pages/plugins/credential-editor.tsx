@@ -136,6 +136,7 @@ export function PluginCredentialEditor(props: PluginCredentialEditorProps) {
   let active = true;
   let pending: CredentialOperation | undefined;
   let literalInput: HTMLInputElement | undefined;
+  let literalSubmittedWithEnter = false;
   let referenceSourceSelect: HTMLSelectElement | undefined;
 
   // Reinspect the Gateway credential when its field, revision, or connection changes.
@@ -177,6 +178,7 @@ export function PluginCredentialEditor(props: PluginCredentialEditorProps) {
       // Other settings can advance the revision before this field's blur commit.
       // Only retiring the field's identity or access may discard its uncommitted key.
       if (sourceChanged) {
+        literalSubmittedWithEnter = false;
         setLiteral("");
         setDialogOpen(false);
         referenceSubmitted = false;
@@ -280,7 +282,7 @@ export function PluginCredentialEditor(props: PluginCredentialEditorProps) {
     return literal() || input.value !== literalValue() ? input.value : "";
   }
 
-  async function patch(value: string | SecretRef) {
+  async function patch(value: string | SecretRef, trigger?: "enter") {
     if (
       props.field.disabled ||
       pending ||
@@ -290,6 +292,8 @@ export function PluginCredentialEditor(props: PluginCredentialEditorProps) {
     ) {
       return;
     }
+    // An uncertain Enter save keeps the draft, but leaving the field is not a retry.
+    literalSubmittedWithEnter ||= trigger === "enter";
     setInspectionRequest(undefined);
     return commitOrDiscardReference(value);
   }
@@ -368,6 +372,7 @@ export function PluginCredentialEditor(props: PluginCredentialEditorProps) {
       referenceSubmitted = false;
       setDialogOpen(false);
       if (value !== undefined) {
+        literalSubmittedWithEnter = false;
         setLiteral("");
       }
       await inspect();
@@ -541,7 +546,8 @@ export function PluginCredentialEditor(props: PluginCredentialEditorProps) {
                 ) {
                   return;
                 }
-                const value = literalInput ? enteredLiteral(literalInput) : "";
+                const value =
+                  literalInput && !literalSubmittedWithEnter ? enteredLiteral(literalInput) : "";
                 if (value) {
                   void patch(value);
                 }
@@ -563,7 +569,10 @@ export function PluginCredentialEditor(props: PluginCredentialEditorProps) {
                     : (props.descriptor.placeholder ?? "")
                 }
                 disabled={disabled()}
-                onInput={(event) => setLiteral(event.currentTarget.value)}
+                onInput={(event) => {
+                  literalSubmittedWithEnter = false;
+                  setLiteral(event.currentTarget.value);
+                }}
                 onCompositionEnd={recordCompositionEnd}
                 onKeyUp={clearCompositionEnd}
                 onKeyDown={(event) => {
@@ -573,7 +582,7 @@ export function PluginCredentialEditor(props: PluginCredentialEditorProps) {
                   const value = enteredLiteral(event.currentTarget);
                   if (event.key === "Enter" && value) {
                     event.preventDefault();
-                    void patch(value);
+                    void patch(value, "enter");
                   }
                 }}
               />
