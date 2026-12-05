@@ -802,7 +802,7 @@ const enSettings = {
       unavailable: "Unavailable",
     },
     loading: "Loading search settings…",
-    statusNotReady: "Couldn’t load search settings. Refresh and try again.",
+    statusNotReady: "Couldn’t load search settings. Select Retry.",
     offline: "Reconnect to configure search.",
     readOnly: "You can view search settings, but only admins can change them.",
     setup: "Provider setup",
