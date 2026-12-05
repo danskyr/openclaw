@@ -79,7 +79,7 @@ const catalog = {
       paused: "Paused",
       pending: "Pending",
       goal: {
-        resumeUnconfirmed: "Goal resume unconfirmed",
+        resumeUnconfirmed: "Couldn’t confirm the goal resumed",
         pursuing: "Pursuing goal",
         active: "Goal active",
         paused: "Goal paused",
