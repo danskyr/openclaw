@@ -2250,7 +2250,7 @@ const enSettings = {
       gateway: "Gateway",
       status: "Status",
     },
-    readRestricted: "These settings are managed by Gateway operators.",
+    readRestricted: "OpenClaw can’t show these settings here.",
     readDisconnected: "Reconnect to load these Gateway settings.",
     root: "<root>",
     itemCount: "[{count} item]",
