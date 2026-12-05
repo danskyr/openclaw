@@ -444,6 +444,8 @@ export function PluginSettingsEditor(props: PluginSettingsEditorProps) {
               (!props.model.configValue && props.model.configBusy)
             }
             rows={2}
+            // The Settings save indicator owns write failures and their recovery actions.
+            hideWriteErrors
             renderError={(error, retry) => (
               <InlineAlert tone="danger" role="alert">
                 {error}
