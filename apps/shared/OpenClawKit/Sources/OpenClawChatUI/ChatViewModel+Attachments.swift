@@ -508,10 +508,11 @@ extension OpenClawChatViewModel {
         preparation: UUID? = nil)
         async throws(ChatAttachmentReadError) -> OpenClawPendingAttachment?
     {
-        let processed: Data
+        let processed: (data: Data, preview: OpenClawPlatformImage?)
         do {
             processed = try await Task.detached(priority: .userInitiated) {
-                try ChatImageProcessor.processForUpload(data: data)
+                let data = try ChatImageProcessor.processForUpload(data: data)
+                return (data, ChatMediaImageDecoder.decodeComposerPreview(data))
             }.value
         } catch {
             guard self.ownsAttachmentSession(expectedSession) else { return nil }
@@ -529,7 +530,7 @@ extension OpenClawChatViewModel {
         // Image processing runs off actor. Revalidate the draft owner before
         // publishing either the attachment or any session-scoped error state.
         guard self.ownsAttachmentSession(expectedSession) else { return nil }
-        if processed.count > limits.maxImageBytes {
+        if processed.data.count > limits.maxImageBytes {
             self.reportAttachmentFailure(
                 Self.tooLargeMessage(fileName, preparation: preparation),
                 preparation: preparation)
@@ -543,11 +544,11 @@ extension OpenClawChatViewModel {
 
         return OpenClawPendingAttachment(
             url: url,
-            data: processed,
+            data: processed.data,
             fileName: outputFileName,
             mimeType: "image/jpeg",
             type: type,
-            preview: OpenClawPlatformImage(data: processed),
+            preview: processed.preview,
             id: preparation ?? UUID())
     }
 
