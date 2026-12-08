@@ -133,7 +133,7 @@ describe("Search settings", () => {
     });
     await waitForSolid(() =>
       expect(page.element.querySelector('[role="alert"]')?.textContent).toContain(
-        "Couldn’t load search settings",
+        "The Gateway returned incomplete search settings.",
       ),
     );
     expect(page.input("Search query")).toBeNull();
@@ -163,7 +163,7 @@ describe("Search settings", () => {
     page.click("Refresh search status");
     await waitForSolid(() =>
       expect(page.element.querySelector('[role="alert"]')?.textContent).toContain(
-        "Couldn’t load search settings",
+        "The Gateway returned incomplete search settings.",
       ),
     );
     expect(page.input("Search query")).toBe(query);

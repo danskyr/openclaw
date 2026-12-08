@@ -794,7 +794,6 @@ const enSettings = {
     loading: "Loading search settings…",
     statusFailedTitle: "Search status unavailable",
     statusNotReady: "The Gateway returned incomplete search settings.",
-    statusDenied: "You don’t have permission to view web search status.",
     statusFailedDescription: "OpenClaw couldn’t check how this agent and model use web search.",
     configReadTitle: "Search settings unavailable",
     configReadDescription: "Refresh to read the current configuration from the Gateway.",
