@@ -161,7 +161,7 @@ const catalog = {
       warningTitle: "Cloud session disk space is low",
       criticalTitle: "Cloud session disk space is critically low",
       warningBody:
-        "{percent}% used · {free} free. Delete unneeded files or stop the cloud worker before large writes.",
+        "{percent}% used · {free} free. Delete files you don’t need, or stop the cloud device before writing large files if you have access.",
       criticalBody:
         "{percent}% used · {free} free. New writes may fail and stop the agent. Delete unneeded files or stop the cloud worker before large writes.",
     },
