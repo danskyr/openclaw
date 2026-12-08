@@ -518,13 +518,12 @@ export function SearchPage() {
                       tone="danger"
                       role="alert"
                       title={t("searchPage.statusFailedTitle")}
-                      description={
-                        error() instanceof UserFacingError
-                          ? formatUiError(error())
-                          : t("searchPage.statusFailedDescription")
-                      }
                       action={<RetryAction onRetry={() => void load()} />}
-                    />
+                    >
+                      {error() instanceof UserFacingError
+                        ? formatUiError(error())
+                        : t("searchPage.statusFailedDescription")}
+                    </InlineAlert>
                   ) : undefined
                 }
               >
@@ -543,9 +542,10 @@ export function SearchPage() {
                 tone="danger"
                 role="alert"
                 title={failure().title}
-                description={failure().description}
                 action={<RetryAction onRetry={() => void retryConfig(gateway.capture())} />}
-              />
+              >
+                {failure().description}
+              </InlineAlert>
             )}
           </Show>
           <Loading>

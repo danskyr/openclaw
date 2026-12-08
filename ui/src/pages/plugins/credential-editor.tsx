@@ -428,12 +428,13 @@ export function PluginCredentialEditor(props: PluginCredentialEditorProps) {
           tone="danger"
           role="alert"
           title={t(`pluginsPage.credentials.errors.${feedback.kind}.title`)}
-          description={t(
+        >
+          {t(
             feedback.kind === "stale"
               ? "pluginsPage.credentials.stale"
               : "pluginsPage.credentials.errors.inspect.description",
           )}
-        />
+        </InlineAlert>
       ) : (
         <div role="alert">
           {feedback.message}
@@ -732,8 +733,9 @@ export function PluginCredentialEditor(props: PluginCredentialEditorProps) {
                       tone={failure === "deferred" ? "warning" : "danger"}
                       role="alert"
                       title={t(`${dialogFailureCopy[failure]}.title`)}
-                      description={t(`${dialogFailureCopy[failure]}.description`)}
-                    />
+                    >
+                      {t(`${dialogFailureCopy[failure]}.description`)}
+                    </InlineAlert>
                   )}
                 </Show>
               </div>

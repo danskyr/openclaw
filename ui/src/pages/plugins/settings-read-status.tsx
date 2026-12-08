@@ -24,7 +24,7 @@ export function PluginSettingsReadStatus(props: {
   const schema = createMemo(() => props.model.configSchemaRead);
   const error = createMemo(() => props.model.configError);
   const hasSettings = () => Boolean(props.model.configValue && props.model.configSchema);
-  const recordedError = () => (props.hideWriteErrors && hasSettings() ? null : error());
+  const recordedError = createMemo(() => (props.hideWriteErrors && hasSettings() ? null : error()));
   const retryRecordedError = () =>
     hasSettings() ? props.model.onConfigWriteRetry() : props.model.onConfigReadRetry();
   const feedback = (message: string | null, retry: () => void) => (

@@ -969,7 +969,7 @@ describe("Search configuration lifecycle", () => {
           expect(field).toMatchObject({ isConnected: true, disabled: false });
           expect(page.input(label)).toBe(field);
         });
-        expect(page.element.querySelector('.inline-alert[role="alert"]')).toBeNull();
+        expect(page.element.querySelector('.callout[role="alert"]')).toBeNull();
         expect(page.runtime.state.lastError).toContain("Synthetic save rejected");
         expect(toastHost.toasts).toHaveLength(0);
       }

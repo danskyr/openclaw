@@ -447,7 +447,11 @@ export function PluginSettingsEditor(props: PluginSettingsEditorProps) {
             // The Settings save indicator owns write failures and their recovery actions.
             hideWriteErrors
             renderError={(error, retry) => (
-              <InlineAlert tone="danger" role="alert">
+              <InlineAlert
+                tone="danger"
+                role="alert"
+                title={t("pluginsPage.settingsUnavailableTitle")}
+              >
                 {error}
                 <button class="btn btn--sm" onClick={() => retry()}>
                   {t("common.retry")}

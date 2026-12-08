@@ -389,6 +389,7 @@ const enPluginManagement = {
     noSettingsMatches: "No installed plugins match your search.",
     noInstalled: "No plugins installed yet.",
     connectToManage: "Reconnect to inspect plugins.",
+    settingsUnavailableTitle: "Plugin settings unavailable",
     auth: {
       accounts: "Accounts",
       credentials: "Credentials",
