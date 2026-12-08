@@ -69,12 +69,15 @@ owes its completion; only the notice is consumed. The parent can answer the
 request with `sessions_send`. The idle notice says the task needs your input and
 prompts you to send a message. It does not repeat internal delivery errors.
 
-If no requester turn is running at that moment, nothing else would wake the
-parent, so the chat also shows one short line: `Child "<label>" finished, but
-its result couldn't reach this chat: <reason>. Send a message to continue.` The
-line is chat-only (the model reads the entry instead) and carries no result. A
-running requester turn reads the entry on its next model call, so it gets no
-line.
+If no requester turn is running at that moment, the chat also shows a short
+notice for an undelivered result, a failed child, or a paused child that needs
+input. A successful child that produced no result leaves no notice. The notice
+is chat-only and does not include the result. A running requester turn reads the
+history entry on its next model call, so it gets no notice.
+
+A completion that's queued for a busy requester is not a delivery failure. The
+queue delivers it when the requester can accept it; the user does not have to
+send a message.
 
 The entry names the child label, session and run, and its status:
 

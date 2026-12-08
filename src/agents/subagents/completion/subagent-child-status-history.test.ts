@@ -91,7 +91,7 @@ async function expectIdleParentNotice(scope: RequesterScope) {
   expect(extra).toEqual([]);
   expect(notice).toMatchObject({ display: true, excludeFromContext: true });
   expect(notice?.content).toBe(
-    `Child "Fix the parser" finished, but its result couldn't reach this chat: ${refusal}. Send a message to continue.`,
+    `Couldn't deliver the automatic follow-up from "Fix the parser": ${refusal} Its status is saved for the next turn.`,
   );
   // The result stays only in the hidden, model-visible status entry; no displayed row carries it.
   const [status] = await customRows(scope, "subagent-completion");
@@ -125,6 +125,25 @@ it("names the announce give-up's recorded delivery error in the idle parent's ch
     seedSubagentCompletionOwner({ subagent: child });
     await settleSubagentCompletionInHistory({ subagent: child });
     await expectIdleParentNotice(scope);
+  }));
+
+it("keeps a successful child without a result in context without notifying an idle parent", () =>
+  withOpenClawTestState({ label: "child-status-silent" }, async (state) => {
+    const scope = await seedRequester(state);
+    await SessionManager.openAsync(scope);
+    const child = completedChild(scope);
+    child.completion = { required: true, terminalReply: { disposition: "silent" } };
+    seedSubagentCompletionOwner(armRequesterWake({ subagent: child }));
+    await settleRequesterCompletionBatch({
+      entries: [child],
+      outcome: { delivered: false, path: "none" },
+    });
+    const [status] = await customRows(scope, "subagent-completion");
+    expect(status).toMatchObject({
+      display: false,
+      content: expect.stringContaining(": completed"),
+    });
+    expect(await customRows(scope, "subagent-completion-notice")).toEqual([]);
   }));
 
 it("keeps a refused pause request once without finishing the waiting child", () =>
