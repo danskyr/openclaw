@@ -150,7 +150,7 @@ struct AgentAvatarPresentationTests {
         }
         let previousLaunch = NodeAppModel()
         previousLaunch.connectedGatewayID = gatewayID
-        let store = try #require(previousLaunch.makeChatOfflineStore())
+        let store = try #require(await previousLaunch.prepareChatOfflineStore())
         await store.storeAgentIdentities([
             OpenClawChatCachedAgentIdentity(
                 agentID: "main", rosterName: "main", identityName: "Molty", emoji: nil, isDefault: true,
@@ -162,6 +162,7 @@ struct AgentAvatarPresentationTests {
 
         let model = NodeAppModel()
         model.connectedGatewayID = gatewayID
+        await model.restoreChatSessionRoutingIdentityIfNeeded()
 
         // Nothing has come from the Gateway yet, so nothing may draw a placeholder.
         #expect(model.gatewayAgents.isEmpty)
