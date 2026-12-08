@@ -116,9 +116,22 @@ extension NodeAppModel {
         // ui/src/lib/sessions/session-list-query.ts:54: lists ask for titles derived from the first message.
         var params = base.params
         params["includeDerivedTitles"] = AnyCodable(true)
+        if limit > 1 { params["ifRowsRevision"] = AnyCodable("") }
         let request = OpenClawChatGatewayRequest(
             method: base.method, params: params, timeoutMs: base.timeoutMs)
-        let data = try await self.operatorSession.request(request, ifCurrentRoute: route)
+        let data: Data
+        do {
+            data = try await self.operatorSession.request(request, ifCurrentRoute: route)
+        } catch let error as GatewayResponseError where
+            params["ifRowsRevision"] != nil && error.method == "sessions.list" &&
+            error.code == "INVALID_REQUEST" &&
+            error.message == "invalid sessions.list params: at root: unexpected property 'ifRowsRevision'"
+        {
+            params.removeValue(forKey: "ifRowsRevision")
+            data = try await self.operatorSession.request(
+                OpenClawChatGatewayRequest(method: base.method, params: params, timeoutMs: base.timeoutMs),
+                ifCurrentRoute: route)
+        }
         let response: Result<OpenClawChatSessionsListResponse, Error>
         do {
             response = try await .success(GatewayPayloadDecoding.decode(
