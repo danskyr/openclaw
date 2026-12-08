@@ -351,7 +351,7 @@ describe("ChatComposerCapabilityHost", () => {
     ],
     [
       { navigateAfterSave: true },
-      "Couldn’t enable this server. The active session changed. Try again.",
+      "The active session changed before OpenClaw could enable the server.",
       ["global"],
     ],
     [{ refreshError: "refresh failed" }, "refresh failed", ["global", "load"]],
